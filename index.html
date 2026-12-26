@@ -1,0 +1,64 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRANK MASTER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:white;font-family:Arial;text-align:center}
+header{padding:25px;background:#151d31}
+h1{color:#00e5a0;letter-spacing:3px}
+.container{padding:25px;max-width:450px;margin:auto}
+.card{background:#151d31;padding:25px;border-radius:18px;margin:20px 0;border:1px solid #293750}
+input{width:100%;padding:14px;margin:10px 0;border-radius:9px;border:1px solid #43516a;background:#0b1220;color:white;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:10px;margin-top:12px;background:#00e5a0;color:#06130f;font-weight:bold;font-size:16px}
+.secondary{background:#293750;color:white}
+#result{color:#00e5a0;line-height:1.8}
+small{color:#9ba9bf}
+</style>
+</head>
+<body>
+<header>
+<h1>PRANK MASTER</h1>
+<p>THE FUN STARTS HERE!</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>📞 Fake Call</h2>
+<input id="caller" placeholder="Enter Caller Name">
+<button onclick="fakeCall()">START CALL DEMO</button>
+<button class="secondary" onclick="stopDemo()">STOP DEMO</button>
+</div>
+<div class="card">
+<h2>💬 Fake Message</h2>
+<input id="sender" placeholder="Enter Sender Name">
+<input id="message" placeholder="Enter Your Message">
+<button onclick="fakeMessage()">SHOW MESSAGE DEMO</button>
+</div>
+<div class="card">
+<h2>DEMO SCREEN</h2>
+<p id="result">Ready for Fun! 😎</p>
+<small>Simulation only. No real calls or SMS are sent.</small>
+</div>
+</div>
+<script>
+function fakeCall(){
+let name=document.getElementById("caller").value;
+if(!name){alert("Enter Caller Name");return;}
+document.getElementById("result").innerHTML="📞 INCOMING CALL<br><br>"+name+"<br><br>DEMO CALL ONLY";
+}
+function fakeMessage(){
+let name=document.getElementById("sender").value;
+let msg=document.getElementById("message").value;
+if(!name||!msg){alert("Fill all fields");return;}
+document.getElementById("result").innerHTML="💬 NEW MESSAGE<br><br>From: "+name+"<br>Message: "+msg;
+}
+function stopDemo(){
+document.getElementById("result").innerHTML="Demo Stopped!";
+}
+</script>
+</body>
+</html>
+```
